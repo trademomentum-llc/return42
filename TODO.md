@@ -1,5 +1,15 @@
 # TODO
 
+## Security maintenance — 2026-11-30
+
+- [x] Refresh current RustSec and live Dependabot state.
+- [x] Apply precise stable updates for `cookie`, `h2`, `url`, `rustix`, and `tokio`.
+- [x] Confirm all five targeted advisories clear without ignores or suppression.
+- [x] Complete and record final Rust, frontend, and Python gate results: Python 153 tests and distributions passed; frontend audit/typecheck/eight tests passed; locked Rust check/test/build passed; default Rust audit has zero vulnerabilities. The unrelated frontend production build remains blocked by the existing Tailwind/PostCSS configuration, and Rust contains zero tests.
+- [ ] Re-evaluate `glib` / `RUSTSEC-2024-0429` when a stable Tauri release supports a patched GTK stack; do not suppress Dependabot alert 5.
+- [ ] Separately migrate the frontend PostCSS configuration to `@tailwindcss/postcss` so `npm run build` can succeed.
+- [ ] Review the seven remaining unmaintained-crate warnings when compatible upstream replacements become available.
+
 ## Cycle 2026-07-08 — CLOSED
 
 - [x] A-001 GSS Trust Plane (mock GSS + HIL)

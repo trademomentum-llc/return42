@@ -43,3 +43,25 @@ Build a resilient edge communication system using local-first networking plus a 
 2. RF instability -> redundancy and retry/persistence tuning.
 3. NUC single point of failure -> hardening and restart strategy.
 4. GSS interoperability differences -> define strict token contract and conformance tests.
+
+## Security Dependency Remediation (2026-11-30)
+
+### Requirements
+
+1. Refresh the current RustSec advisory database before changing dependencies.
+2. Apply the smallest stable patched lockfile updates for:
+   - `cookie` 0.18.1 to 0.18.3 (`RUSTSEC-2026-0594`).
+   - `h2` 0.4.15 to 0.4.16 (`RUSTSEC-2026-0258`).
+   - `url` 2.5.8 to 2.5.9 (`RUSTSEC-2026-0592`).
+   - `rustix` 1.1.4 to 1.1.6 (`RUSTSEC-2026-0486`).
+   - `tokio` 1.53.0 to 1.53.3 (`RUSTSEC-2026-0386`).
+3. Permit only transitive changes required by Cargo for those updates.
+4. Preserve application source, dependency manifests, public interfaces, and stable Tauri 2 versions.
+5. Leave Dependabot alert 5 / `RUSTSEC-2024-0429` explicitly open; do not use a Tauri prerelease, unofficial fork/backport, ignore, or suppression for `glib`.
+6. Reproduce the release sidecar prerequisite and run current audits plus Rust, frontend, and Python validation.
+7. Keep all six required project documents current and visible to Git despite machine-level ignore rules.
+8. Make no commits, pushes, pull requests, alert mutations, settings changes, or branch changes.
+
+### Acceptance status
+
+The local lockfile implements all five requested patched releases. The final default `cargo audit` reports zero vulnerability entries and exits 0; `glib 0.18.5` remains the sole unsound warning by design, and strict `--deny unsound` exits 1 only for that retained warning. Fresh-environment Python checks, frontend audit/typecheck/tests, and locked fresh-target Rust checks pass. The unchanged frontend production build retains its separate Tailwind/PostCSS failure. Complete observed results are recorded in `CHANGELOG.md` and `TECHNICAL.md`.
