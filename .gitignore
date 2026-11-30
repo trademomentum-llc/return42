@@ -17,3 +17,7 @@ dist/
 *.spec
 .superpowers/
 
+# Required project documentation must remain trackable despite global ignore rules.
+!AGENTS.md
+!REQUIREMENTS.md
+
